@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CRUD JavaScript</title>
+    <style>
+        .linha {
+            margin: 10px 0;
+        }
+
+        label{
+            display: block;
+        }
+
+        #lista {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>CRUD Simples</h2>
+
+<div class="linha">
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" placeholder="Digite um nome">
+</div>
+
+<div class="linha">
+    <label for="estadoCivil">Estado Civil:</label>
+    <select id="estadoCivil">
+        <option value="">Escolha uma opção</option>
+        <option value="Solteiro">Solteiro</option>
+        <option value="Casado">Casado</option>
+        <option value="Divorciado">Divorciado</option>
+        <option value="União Estável">União Estável</option>
+        <option value="Viúvo">Viúvo</option>
+    </select>
+</div>
+
+<div class="linha">
+    <button onclick="adicionar()">Adicionar</button>
+</div>
+
+<table border="1" id="lista">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Estado Civil</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+
+    /*
+    Cria um array vazio
+    Vai armazenar os registros do sistema (CRUD)
+    Cada item será um objeto: 
+    */
+    let dados = [];
+
+    /* 
+    Controla se você está editando ou criando
+    null → modo criação
+    número (0, 1, etc) → modo edição
+    */
+    let editIndex = null;
+
+
+    //Função responsável por mostrar os dados na tela
+    function renderizar() {
+        //local onde os dados serão inseridos
+        let lista = document.querySelector("#lista tbody");
+        //Limpa a tabela antes de recriar tudo. Evita duplicação de linhas
+        lista.innerHTML = "";
+
+
+        /* Percorre o array dados. 
+            item → objeto atual
+            index → posição no array
+        */
+        dados.forEach((item, index) => {
+            // Adiciona conteúdo HTML dentro da tabela. <tr> representa uma linha da tabela e cada <td> é uma célula. ${index} representa a posição atual na tabela
+            lista.innerHTML += `           
+                <tr>
+                    <td>${item.nome}</td>
+                    <td>${item.estadoCivil}</td>
+                    <td>
+                        <button onclick="editar(${index})">Editar</button>
+                        <button onclick="remover(${index})">Excluir</button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    //Executada ao clicar no botão "Adicionar". Função CREATE do CRUD
+    function adicionar() {
+        //pega os dados do formulário
+        let nome = document.getElementById("nome").value;
+        let estadoCivil = document.getElementById("estadoCivil").value;
+
+        //Validação se algum campo estiver vazio, para a execução
+        if (nome === "" || estadoCivil === "") return;
+
+        //Verifica se está no modo criação
+        if (editIndex === null) {
+            // CREATE. Adiciona um novo objeto no array
+            dados.push({ nome, estadoCivil });
+        } else {
+            // UPDATE. Caso contrário, modo edição
+            dados[editIndex] = { nome, estadoCivil };
+            //Volta para modo criação
+            editIndex = null;
+        }
+
+        //Reseta os campos
+        document.getElementById("nome").value = "";
+        document.getElementById("estadoCivil").value = "";
+
+        //Atualiza a tabela na tela
+        renderizar();
+    }
+
+
+    //Recebe o índice do item clicado
+    function editar(index) {
+        //Pega o objeto correspondente no array
+        let item = dados[index];
+
+        //Preenche os campos
+        document.getElementById("nome").value = item.nome;
+        document.getElementById("estadoCivil").value = item.estadoCivil;
+
+        //Define que agora está em modo edição
+        editIndex = index;
+    }
+
+    //Função remover(index) índice atual. Recebe o índice do item
+    function remover(index) {
+        //Remove 1 item do array na posição index
+        dados.splice(index, 1);
+        //Atualiza a tabela
+        renderizar();
+    }
+
+    //Executa quando a página carrega. Mostra a tabela (inicialmente vazia)
+    renderizar();
+
+</script>
+
+</body>
+
+</html>

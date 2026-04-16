@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<body>
+	<script>
+	let sexos = ["Masculino", "Feminino"];
+	let sexo = prompt("Qual é o seu sexo? \n Digite M para Masculino e F para Feminino","");
+	
+	
+	function teste(){
+		while(sexo != "M" && sexo != "F"  && sexo != "m" && sexo != "f"){
+			sexo = prompt("Digite o seu sexo novamente \n  M para Masculino e F para Feminino");
+		
+		}
+		if(sexo == "M" || sexo == "m"){
+			sexo = sexos[0];
+		}else{
+		sexo = sexos[1];
+		}
+		
+		
+		return sexo;
+	
+	}
+	let valor = teste();
+	
+	document.write(valor);
+</script>
+</body>
+</html>

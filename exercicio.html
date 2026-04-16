@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Lista de nomes:</h3>
+    <div id="lista"></div>
+
+    <script>
+        
+        let lista = []        
+
+        let x = 0
+
+        while(x < 5){
+            let nome = prompt("Digite um nome: ")
+            lista.push(nome)
+            x++
+        }
+
+        lista.sort()
+
+        let container = document.getElementById("lista")
+
+        for(let n of lista){
+            let item = document.createElement("p")
+            item.textContent = n
+            container.appendChild(item)
+
+        }        
+
+    </script>
+</body>
+</html>

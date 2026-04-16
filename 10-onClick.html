@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>onClick</title>
+
+</head>
+
+<body>
+
+
+    <form id="formCalc">
+        <p><input type="number" name="num1" placeholder="Digite o 1º Número" size="4"></p>
+        <p><input type="number" name="num2" placeholder="Digite o 2º Número" size="4"></p>
+        <!-- <p><input type="button" value="Calcule" onclick="calculo(form)"></p> -->
+        <!-- <p><input type="button" value="Calcule"></p> -->
+        <p><input type="button" value="Calcular" id="btnCalc"></p>
+    </form>
+
+    <p>A soma dos resultados é <strong> <span id="rs"></span> </strong> </p>
+
+    <!-- <script>
+
+    document.querySelector("input[type='button']")
+        .addEventListener("click", function(){
+            calculo(this.form);
+    }); 
+
+	function calculo(form){
+		let num1 = form.num1.value;
+		let num2 = form.num2.value;
+		let resultado = Number(num1) + Number(num2);
+		// alert("A somas dos dois números é: " + resultado);
+        document.getElementById("rs").innerHTML = resultado
+	}
+	
+</script> -->
+
+    <script>
+
+        document.getElementById("btnCalc").addEventListener("click", function () {
+            const form = document.getElementById("formCalc");
+
+            const num1 = form.num1.value;
+            const num2 = form.num2.value;
+
+            // Validação de campos vazios
+            if (num1 === "" || num2 === "") {
+                alert("Preencha os dois campos!");
+                return;
+            }
+
+            // Validação de número válido
+            // if (isNaN(num1) || isNaN(num2)) {
+            //     alert("Digite apenas números válidos!");
+            //     return;
+            // }
+
+            const resultado = Number(num1) + Number(num2);
+            document.getElementById("rs").innerHTML = resultado;
+        });
+    </script>
+</body>
+
+</html>
